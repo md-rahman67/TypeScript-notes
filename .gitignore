@@ -1,0 +1,22 @@
+# Installed dependencies
+node_modules/
+
+# Generated TypeScript output
+dist/
+*.tsbuildinfo
+
+# Local environment values and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
