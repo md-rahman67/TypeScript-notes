@@ -2,22 +2,24 @@
 
 ## TypeScript
 
-TypeScript is JavaScript with type checking. It helps catch mistakes before running code.
+TypeScript is JavaScript with a system for checking types. A type tells us what kind of value something is, such as a string, number, or boolean. TypeScript helps catch mistakes while we write code, before we run it.
+
+For example, if a variable should hold a number, TypeScript warns us when we assign a string to it. Our JavaScript knowledge still applies, and TypeScript does not catch every possible bug.
 
 ## tsc
 
-`tsc` checks TypeScript and converts it into JavaScript.
+`tsc` is the TypeScript compiler. It checks our code for type errors and generates JavaScript that we can run with Node.js. Compiling and running are two separate steps.
 
 ```bash
 npx tsc
 node dist/hello.js
 ```
 
-The first command compiles the project. The second runs the generated file.
+The first command compiles the project. The second runs the generated file. After changing and saving a TypeScript file, compile again to update its JavaScript output.
 
 ## tsconfig.json
 
-This file stores compiler settings, such as which files to compile and where to save the output.
+`tsconfig.json` is the settings file for the TypeScript compiler. It tells the compiler how to handle our project, including which files to compile, where to save output, and how to check types. We create it once and change its settings when needed.
 
 - `npx tsc --init`: creates the settings file once.
 - `npx tsc`: compiles using those settings.
@@ -28,6 +30,8 @@ This file stores compiler settings, such as which files to compile and where to 
 - `src`: the TypeScript files you write.
 - `dist`: the files the compiler generates.
 
+These folders keep our original code separate from generated code. We edit files in `src`, then let the compiler update `dist`. Generated JavaScript can be created again from the TypeScript source.
+
 ```text
 src/hello.ts -> dist/hello.js
 ```
@@ -37,7 +41,7 @@ The compiler creates `dist` when generating output, but does not run the code.
 
 ## Watch mode
 
-Watch mode automatically recompiles when you save changes. It does not run the program.
+Watch mode keeps the compiler running and watches our source files. When we save a change, it automatically compiles again, so we do not need to keep typing the compile command. It updates the output files but does not run the program.
 
 ```bash
 npx tsc --watch
@@ -47,7 +51,7 @@ Press `Ctrl + C` to stop. Use `npx tsc --noEmit` to check types without generati
 
 ## Primitive values
 
-Assigning a primitive copies its value. Changing one variable does not change the other.
+A primitive is a basic value, such as a number, string, or boolean. When we assign it to another variable, the value is copied. Giving the second variable a new value does not affect the first variable.
 
 Types: `string`, `number`, `boolean`, `null`, `undefined`, `bigint`, `symbol`.
 
@@ -59,7 +63,7 @@ b = 20; // a is still 10
 
 ## References
 
-Assigning an object or array copies its reference. Both variables share the same object or array.
+A reference points to an object or array. When we assign an object to another variable, we copy this reference, not the whole object. Both variables then refer to the same object, so changes to its contents are visible through both.
 
 ```ts
 let first = { name: "Kajim" };
@@ -67,9 +71,11 @@ let second = first;
 second.name = "Ali"; // first.name is also "Ali"
 ```
 
+Assigning a completely new object to one variable is different: it changes what that variable refers to, without replacing the other variable's object.
+
 ## Arrays
 
-An array holds a list of values. `number[]` means an array of numbers.
+An array holds a list of values. In TypeScript, we can specify which types its items may have by writing the type followed by `[]`. For example, `number[]` allows numbers, while `string[]` allows strings.
 
 ```ts
 let scores: number[] = [80, 90];
@@ -78,7 +84,7 @@ let names: string[] = ["Kajim", "Sufyan"];
 
 ## Objects
 
-An object groups named values. Its type describes the type of each property.
+An object groups related data into named properties, such as a user's name and age. An object type describes which properties are required and what types their values should have. TypeScript checks the object against that description.
 
 ```ts
 let user: { name: string; age: number } = {
@@ -89,15 +95,16 @@ let user: { name: string; age: number } = {
 
 ## Type inference
 
-TypeScript figures out the type from the value you give.
+Type inference means TypeScript figures out a type from the value or surrounding code, without us writing it explicitly. For example, a variable starting with `22` is usually inferred as a number. Leaving out a type annotation does not automatically make the variable `any`.
 
 ```ts
 let age = 22; // TypeScript infers number
+// age = "hello"; // Error: age expects a number
 ```
 
 ## Type annotations
 
-You write the type yourself after a colon.
+A type annotation is a type we write ourselves after a colon. It tells TypeScript what values we want to allow, instead of relying only on inference. Annotations are useful when we want to state a clear rule for a variable.
 
 ```ts
 let age: number = 22;
@@ -105,7 +112,7 @@ let age: number = 22;
 
 ## Union types
 
-A union allows more than one type. The `|` symbol means "or".
+A union lets a value have one of several allowed types. We separate those types with `|`, meaning "or". For example, `number | null` allows a number or `null`, but not a string or boolean.
 
 ```ts
 let age: number | null = null;
@@ -114,7 +121,7 @@ let items: (string | number)[] = ["Book", 5];
 
 ## any
 
-`any` skips normal type checking for a value. Wrong operations may pass the check but fail when run.
+`any` allows any kind of value and skips normal type checking for its use. TypeScript may let us call a method that the actual value does not have, causing an error when the program runs. Prefer a known type or a suitable union when possible.
 
 ```ts
 let value: any = 22;
@@ -123,7 +130,7 @@ value.toUpperCase(); // Fails when run
 
 ## unknown
 
-`unknown` can hold any value. Check its type before using features such as string methods.
+`unknown` can hold any kind of value, but TypeScript does not let us assume what that value is. Before using a string method or another type-specific feature, we must check its type. This gives us more protection than `any`.
 
 ```ts
 let value: unknown = "hello";
@@ -134,11 +141,11 @@ if (typeof value === "string") {
 
 ## void
 
-`void` means a function returns no useful value. Printing a string is not the same as returning one.
+`void` describes a function whose return value is not meant to be used. A common example is a function that only prints a message and finishes without a `return` value. Printing a string does not mean the function returns a string: printing shows a value, while returning gives it back to the caller.
 
 ## null
 
-`null` means we deliberately set a value to "no value".
+`null` is a value we commonly use to deliberately represent "no value". For example, a user name can be `null` when nobody is logged in. It is different from an empty string: `""` is still a string value.
 
 ```ts
 let userName: string | null = null;
@@ -146,7 +153,7 @@ let userName: string | null = null;
 
 ## undefined
 
-`undefined` usually means a value has not been set or was not found.
+`undefined` usually means a value has not been assigned or was not found. For example, a variable declared without a starting value contains `undefined`. We can also assign it explicitly when the variable's type allows it.
 
 ```ts
 let name: string | undefined;
@@ -155,11 +162,11 @@ console.log(name); // undefined
 
 ## never
 
-A function returning `never` does not finish normally, such as one that always throws an error or loops forever.
+`never` represents a value that cannot occur. As a function's return type, it means the function does not finish normally and return to its caller, such as a function that always throws an error or loops forever. Unlike `never`, a `void` function can finish normally.
 
 ## Tuples
 
-A tuple is an array type with a set number of values and a specific type at each position.
+A tuple describes an array whose positions have specific types. In a simple tuple such as `[string, number]`, exactly two values are expected: a string first and a number second. Changing their order or assigning extra values causes a type error.
 
 ```ts
 let person: [string, number] = ["Kajim", 22];
@@ -176,7 +183,7 @@ let persons: [string, number][] = [
 
 ## Enums
 
-An enum gives names to related values. It acts as a type and also creates an object when compiled.
+An enum groups related values under names, such as order statuses or directions. We access a member using a dot, like `OrderStatus.Pending`. A regular enum can be used as a type and also becomes a JavaScript object when compiled.
 
 ```ts
 enum OrderStatus {
@@ -195,7 +202,7 @@ console.log(Direction.Up); // 0
 
 ## Interfaces
 
-An interface describes the properties and types an object should have. It does not create the object.
+An interface gives a reusable name to an object's shape: the properties it should have and their types. TypeScript checks objects against this description. The interface itself does not create an object or store its values.
 
 ```ts
 interface User {
@@ -210,7 +217,7 @@ Both properties are required here. The same interface can be used for many objec
 
 ## Extending interfaces
 
-`extends` creates an interface using another interface's properties, with extra properties added.
+Extending an interface lets us reuse an existing interface's properties and add more. We use the `extends` keyword instead of repeating the shared properties. The new interface includes the original requirements, while the original interface stays unchanged.
 
 ```ts
 interface Admin extends User {
@@ -224,7 +231,7 @@ let admin: Admin = { name: "Kajim", age: 22, role: "manager" };
 
 ## Type aliases
 
-A type alias gives a name to a type so we can reuse it. Use the `type` keyword.
+A type alias gives a name to a type using the `type` keyword. We can then reuse that name wherever we need the same type. It can name a simple type, a union, a tuple, or an object type.
 
 ```ts
 type ID = string | number;
@@ -241,7 +248,7 @@ type Product = { name: string; price: number };
 
 ## Classes
 
-A class is a blueprint for creating objects. Its properties describe the data each object starts with.
+A class is a blueprint for creating objects with similar data and behaviour. Properties hold an object's data, while methods are actions it can perform. Creating an object from a class gives us an actual object we can work with.
 
 ```ts
 class Device {
@@ -255,7 +262,7 @@ TypeScript infers the property types from their values. Class names usually star
 
 ## new and object references
 
-`new Device()` creates a separate object and returns its reference. Assigning an existing object copies its reference instead.
+Each call to `new Device()` creates a separate object and returns a reference to it. The variable stores that reference. In contrast, assigning `d1` to another variable copies the reference to the existing object; it does not create another object.
 
 ```ts
 let d1 = new Device();
@@ -281,7 +288,7 @@ d2 ---------> Object 2: name = "iPhone"
 
 ## Constructors
 
-A constructor runs automatically when `new` creates an object. It sets up the object's starting values.
+A constructor is a special part of a class that runs when we create an object with `new`. It can receive inputs and use them to set up the object's starting values. This lets different objects begin with different names, prices, or other data.
 
 ```ts
 class Device {
@@ -301,7 +308,7 @@ let d1 = new Device("iPhone", 59000);
 
 ## Constructor parameter properties
 
-Adding `public` before a constructor parameter automatically creates a property and stores the input in it.
+A constructor parameter property is a shortcut for declaring a property and assigning an input to it. For example, `public name: string` inside a constructor creates the object's `name` property and automatically stores the supplied name in it. We do not need a separate property declaration or assignment for that parameter.
 
 ```ts
 class Device {
@@ -317,13 +324,15 @@ Plain constructor parameters without a property modifier do not automatically cr
 
 ## public, private, and protected
 
-These access modifiers control where a class property or method can be used in TypeScript.
+Access modifiers tell TypeScript where a class property or method may be accessed. They help separate the parts that outside code can use from the parts meant for the class itself or its child classes. These rules are checked by TypeScript while developing the code.
 
 | Modifier | Where it can be accessed |
 | --- | --- |
 | `public` | Inside and outside the class. This is the default. |
 | `private` | Only inside the class that declares it. |
 | `protected` | Inside the class and its child classes. |
+
+Use `public` for members that outside code should access. Use `private` for details handled only inside the declaring class. Use `protected` when child classes also need access, while outside code should not access the member directly.
 
 ```ts
 class Person {
