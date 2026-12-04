@@ -61,4 +61,4 @@ std.marks = 85;
 // std.marks = 120;
 // std.marks = 0;
 std.marks = 100;
-console.log(std.marks); // output: "invalid marks";
+console.log(std.marks); // output: 100;
