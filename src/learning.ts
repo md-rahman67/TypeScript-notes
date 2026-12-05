@@ -56,4 +56,44 @@ class fruit {
 }
 
 const apple = new fruit("Apple", "Red", 110, "1kg");
-console.log(apple);
+// console.log(apple);
+
+class lol{
+    static name: string = "Kajim_Intern";
+
+    static rndNum(){
+        return Math.random();
+    }
+}
+
+let k = new lol();
+// console.log(k);
+
+
+function multiply(a: number, b: number): number{
+    return a * b;
+}
+
+// console.log(multiply(5, 5));
+
+function add(...numbers: number[]): number {
+    console.log(numbers);
+    const summ = numbers.reduce((sum, num) => sum + num, 0);
+    return summ;
+}
+
+// console.log(add(1,2,3,4,5));
+
+function double(value: number): number;
+function double(value: string): string;
+
+function double(value: number | string): number | string {
+    if (typeof value === "number"){
+        return value * 2;
+    }
+
+    return value + value;
+}
+
+console.log(double(5));
+console.log(double("Hee"));
