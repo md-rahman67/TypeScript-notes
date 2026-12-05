@@ -9,6 +9,10 @@ I use this project to try small examples, practice new topics, and build simple 
 - TypeScript practice files in `src/`
 - TypeScript compiler settings in `tsconfig.json`
 
+## Learning notes
+
+Read my [TypeScript notes](notes.md) for explanations and examples grouped by topic.
+
 ## Run the code
 
 You need Node.js and npm installed.
