@@ -358,9 +358,12 @@ console.log(person.name); // Allowed: public
 
 ## Getters and setters
 
-A getter (`get`) runs when we read a property and returns its value. A setter (`set`) runs when we assign a value to that property. They let us run code when reading or changing data, while using normal property syntax.
+A getter (`get`) runs when we read a property and returns its value.
 
-A setter is useful for checking a new value before saving it. For example, student marks should stay between 0 and 100. If the new marks are outside that range, we can reject them and keep the previous value.
+A setter (`set`) runs when we assign a value to that property. 
+They let us run code when reading or changing data, while using normal property syntax.
+
+A setter is useful for checking a new value before saving it. For example, student marks should stay between 0 and 100. If the new marks are outside that range, we can reject them and keep the previous value.pus
 
 ```ts
 class Student {
