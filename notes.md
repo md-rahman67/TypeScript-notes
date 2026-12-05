@@ -355,3 +355,44 @@ console.log(person.name); // Allowed: public
 ```
 
 `extends` makes `Student` a child class of `Person`. These modifiers are TypeScript checks; `private` does not encrypt or protect data at runtime.
+
+## Getters and setters
+
+A getter (`get`) runs when we read a property and returns its value. A setter (`set`) runs when we assign a value to that property. They let us run code when reading or changing data, while using normal property syntax.
+
+A setter is useful for checking a new value before saving it. For example, student marks should stay between 0 and 100. If the new marks are outside that range, we can reject them and keep the previous value.
+
+```ts
+class Student {
+    private storedMarks: number = 0;
+
+    get marks(): number {
+        return this.storedMarks;
+    }
+
+    set marks(newMarks: number) {
+        if (newMarks < 0 || newMarks > 100) {
+            console.log("Invalid marks");
+            return;
+        }
+
+        this.storedMarks = newMarks;
+    }
+}
+
+let student = new Student();
+console.log(student.marks); // Getter runs: 0
+
+student.marks = 85; // Setter runs and saves 85
+console.log(student.marks); // Getter runs: 85
+
+student.marks = 120; // Prints "Invalid marks"
+console.log(student.marks); // Still 85
+```
+
+- `student.marks` reads the value through the getter.
+- `student.marks = 85` sends 85 to the setter as `newMarks`.
+- Use property syntax, not `student.marks()`.
+- `storedMarks` holds the actual value. Using a separate property avoids repeatedly calling the getter or setter from inside itself.
+
+In the condition, `||` means "or": reject marks below 0 or above 100. The early `return` stops the setter before it saves an invalid value. Both 0 and 100 are allowed.
